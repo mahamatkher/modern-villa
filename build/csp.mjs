@@ -1,0 +1,6 @@
+// same limits as the artifact host: sandboxed frame, no blob fetch, no outside requests
+import {chromium} from 'playwright-core';const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1366,height:768},locale:'fr-FR'});
+p.on('console',m=>/error|warn/.test(m.type())&&console.log(m.type(),m.text().slice(0,250)));p.on('pageerror',e=>console.log('PAGE',e.message));p.on('request',r=>!/localhost|^data|^blob/.test(r.url())&&console.log('OUTSIDE',r.url()));let by=0;
+await p.route('**/*',async r=>{const a=await r.fetch();by+=(await a.body()).length;await r.fulfill({response:a,headers:{...a.headers(),'content-security-policy':"default-src 'none';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self' data: blob:;connect-src 'self';worker-src 'self' blob:"}})});
+await p.goto('http://localhost:5190/#suite');await p.waitForSelector('#load.off',{state:'attached',timeout:30000});await p.waitForTimeout(1500);console.log('here',await p.evaluate(()=>villa.here+' '+villa.mode),'MB',(by/1e6).toFixed(2));await p.screenshot({path:'cache/shots/csp.jpg',type:'jpeg',quality:85});
+await p.goto('about:blank');await b.close()

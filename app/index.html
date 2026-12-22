@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Villa</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 29V4h26v25h-5V9H8v20z' fill='%23a87b4f'/%3E%3Cpath d='M11 13h8v16h-8z' fill='%23161413'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<main id="view">
+  <div id="gl" tabindex="0" role="application" aria-label="3D"></div>
+  <div id="title" aria-live="polite"><strong></strong><span></span></div>
+  <p id="hint" hidden></p>
+  <div id="ruler" hidden></div>
+  <svg id="line" aria-hidden="true"><path/><circle r="5"/><circle r="5"/></svg>
+  <div id="fade"></div>
+  <div id="load"><p></p><progress max="1" value="0"></progress></div>
+</main>
+<aside id="side">
+  <header><h1>Modern Villa</h1><p id="place"></p></header>
+  <nav id="levels"></nav>
+  <svg id="plan" role="group"></svg>
+  <p id="room" aria-live="polite"></p>
+  <p id="credit"></p>
+</aside>
+<footer id="bar">
+  <div id="modes" class="set"><button id="b-tour"></button><button id="b-walk"></button><button id="b-out"></button><button id="b-more" aria-expanded="false" aria-controls="more"></button></div>
+  <div id="more">
+  <label id="time"><span></span><input id="hour" type="range" min="6" max="21" step="0.05" value="16.5"><output for="hour"></output></label>
+  <button id="b-lights" aria-pressed="false"></button>
+  <div id="frame" class="set" role="group"><span></span><button data-f="oak"></button><button data-f="white"></button><button data-f="dark"></button></div>
+  <button id="b-measure" aria-pressed="false"></button>
+  <button id="b-draw"></button>
+  <button id="b-full"></button>
+  <div id="langs" class="set"><button data-l="fr" lang="fr">FR</button><button data-l="en" lang="en">EN</button><button data-l="ar" lang="ar">ع</button></div>
+  </div>
+</footer>
+<dialog id="sheets"><header><nav></nav><button id="b-close"></button></header><div id="paper"><img alt=""></div><footer><button id="b-see"></button></footer></dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>

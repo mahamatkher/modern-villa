@@ -1,0 +1,4 @@
+import {NodeIO,getBounds} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const f=n=>n.map(v=>v.toFixed(2)).join(',');
+for(const id of ['modern_arm_chair_01','modern_coffee_table_01','coffee_table_round_01','side_table_01','modern_wooden_cabinet','modern_ceiling_lamp_01','potted_plant_02','round_wooden_table_01','ceramic_vase_01','anthurium_botany_01','fern_02','shrub_04','calathea_orbifolia_01','pachira_aquatica_01']){
+ const d=await io.read(`cache/${id}/m.gltf`);console.log(id);for(const n of d.getRoot().listNodes())if(n.getMesh()){const b=getBounds(n);console.log('  ',n.getName(),f(b.min),'|',f(b.max),n.getMesh().listPrimitives().map(p=>p.getMaterial()?.getAlphaMode()+':'+p.getIndices().getCount()/3).join())}}

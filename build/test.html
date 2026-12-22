@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><link rel=icon href="data:,"><style>html,body,#v{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}</style><div id=v></div>
+<script type="importmap">{"imports":{"three":"/lib/three.module.js","three/addons/":"/lib/addons/"}}</script><base href="/">
+<script type=module>import {createScene} from '/scene.js';try{const s=window.S=await createScene(document.getElementById('v'),()=>{});s.resize();
+window.shot=(p,l,h,fov=62,inside,lamps=null,lv=2)=>{s.showLevel(lv);s.setLamps(lamps);if(s.state.hour!==h)s.setTime(h);s.camera.fov=fov;s.camera.updateProjectionMatrix();s.camera.position.set(...p);s.camera.lookAt(...l);const L=p[1]<4?0:p[1]<7.6?1:2;for(let i=0;i<2;i++){s.reflectRoom(s.camera.position,inside?L:9);s.render(10,inside?s.roomAt(s.camera.position,L):null)}};window.ready=1}catch(e){window.err=e.stack;console.error(e)}</script>
